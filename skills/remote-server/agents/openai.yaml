@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remote Server SSH"
+  short_description: "Run remote Linux commands over persistent SSH"
+  default_prompt: "Use $remote-server to connect to an SSH host and run a remote command."

@@ -1,15 +1,17 @@
-# Sensitive — never commit
+# Secrets and SSH material
 password.xlsx
+passwords.local.json
 *.pem
-id_rsa*
 *.key
+id_rsa*
+id_ed25519*
 
-# Dependencies
+# Runtime state and diagnostics
+.remote-state*.json
+.remote-daemon*.log
+.v2-backup-*/
+
+# Dependencies and OS files
 node_modules/
-
-# State files (local per-user)
-.remote-state.json
-
-# OS files
 .DS_Store
 Thumbs.db

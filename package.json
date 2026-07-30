@@ -1,10 +1,15 @@
 {
-  "name": "tclaude-ssh-remote",
-  "version": "2.0.0",
-  "description": "Remote SSH execution engine for tclaude",
+  "name": "codex-remote-ssh",
+  "version": "3.0.0",
+  "description": "Persistent remote SSH execution engine and Codex Skill for Windows",
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node --check remote.mjs && node --check remote-daemon.mjs"
+  },
   "dependencies": {
-    "ssh2": "^1.16.0",
-    "xlsx": "^0.18.5"
+    "ssh2": "^1.16.0"
   }
 }

@@ -1,26 +1,17 @@
 ---
-description: Connect to a remote SSH server. Usage: /ssh <hostname> or /ssh local to return.
+description: "Connect to a remote SSH server. Usage: /ssh <alias> or /ssh local."
 allowed-tools: Bash(node "{{INSTALL_DIR}}/remote.mjs":*)
 ---
 
-## Your task
+Read `$ARGUMENTS` as an SSH alias.
 
-The user typed `/ssh <hostname>`. Their exact message is: $ARGUMENTS
+1. If no alias is present, run:
+   `node "{{INSTALL_DIR}}/remote.mjs" list`
+2. Before changing state, confirm the alias exists in the list.
+3. Run:
+   `node "{{INSTALL_DIR}}/remote.mjs" state <alias>`
+4. For a remote alias, run:
+   `node "{{INSTALL_DIR}}/remote.mjs" test <alias>`
+5. Report the resulting state and test outcome without exposing credentials.
 
-Extract the hostname from the arguments. Then:
-
-1. If no hostname is given, list available hosts:
-   ```
-   node "{{INSTALL_DIR}}/remote.mjs" list
-   ```
-
-2. If a hostname is given, set it as the active remote:
-   ```
-   node "{{INSTALL_DIR}}/remote.mjs" state <hostname>
-   ```
-
-3. After setting the host, tell the user what happened:
-   - If hostname is "local": "✅ Switched to local mode."
-   - Otherwise: "✅ Now connected to **<hostname>**. All subsequent commands in this session will run on this server."
-
-The `remote.mjs` script will save the state to `.remote-state.json` in the install directory. The skill `remote-server` will handle routing further operations to this host.
+Use `local` to return to local execution.

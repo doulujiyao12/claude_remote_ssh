@@ -1,41 +1,25 @@
-# ========================================
-# Example SSH Config — copy/edit for your own servers
-# ========================================
-# Copy this file to ~/.ssh/config and fill in your own host details.
-# This file is for reference only — never commit your real config.
+# Copy the entries you need into %USERPROFILE%\.ssh\config.
+# Use documentation-only hostnames and never commit your real SSH config.
 
-# ─── Direct connection with key ───────────────────────────────────
-Host my-server
-    HostName 192.168.1.100
-    User root
+Host example-key
+    HostName server.example.com
+    User devuser
     Port 22
-    IdentityFile ~/.ssh/id_rsa
+    IdentityFile ~/.ssh/id_ed25519
 
-# ─── Jump host (bastion) ──────────────────────────────────────────
-Host behind-jump
-    HostName 10.0.1.50
-    User ubuntu
-    IdentityFile ~/.ssh/id_rsa
-    ProxyJump jump-server
+Host example-password
+    HostName password.example.com
+    User devuser
+    Port 22
 
-Host jump-server
-    HostName jump.example.com
-    User admin
+Host example-jump
+    HostName internal.example.com
+    User devuser
+    IdentityFile ~/.ssh/id_ed25519
+    ProxyJump example-bastion
+
+Host example-bastion
+    HostName bastion.example.com
+    User bastionuser
     Port 2222
-    IdentityFile ~/.ssh/id_rsa
-
-# ─── Port forwarding / non-standard port ──────────────────────────
-Host dev-cluster
-    HostName dev.example.com
-    User ma-user
-    Port 32209
-    IdentityFile ~/.ssh/cluster.pem
-    StrictHostKeyChecking no
-    UserKnownHostsFile /dev/null
-
-# ─── Password-based (no IdentityFile → uses password.xlsx) ────────
-Host password-server
-    HostName 146.56.198.165
-    User root
-    Port 22
-    # No IdentityFile = will look up password from password.xlsx
+    IdentityFile ~/.ssh/id_ed25519
