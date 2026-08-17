@@ -2,10 +2,16 @@
 
 ## Transport selection
 
-- If `passwords.local.json` contains the host alias, use the local Node daemon and a
-  persistent `ssh2` connection.
-- Otherwise, invoke native OpenSSH with an argument array. This preserves
-  ProxyJump, ProxyCommand, SSH Agent, certificate, and key configuration.
+- If `passwords.local.json` contains the host alias, the CLI asks the local
+  daemon for a persistent `ssh2` connection.
+- Otherwise, the CLI invokes native OpenSSH with an argument array. This
+  preserves ProxyJump, ProxyCommand, SSH Agent, certificate, and key
+  configuration.
+
+On Linux, the daemon path is not available: the daemon listens on a Windows
+Named Pipe, and no Unix-socket transport is implemented yet. Key-based hosts
+(which is the common case on Linux) route through native OpenSSH and work
+unchanged. Password pooling is therefore a Windows-only feature in v3.
 
 ## Daemon
 
@@ -21,9 +27,8 @@ the daemon.
 ## Host verification
 
 Password connections compare the presented raw server key with plain entries
-in `%USERPROFILE%\.ssh\known_hosts`. Hashed known-host entries are not currently
-supported. Establish and verify a native SSH connection first when a host is
-missing.
+in `~/.ssh/known_hosts`. Hashed known-host entries are not currently supported.
+Establish and verify a native SSH connection first when a host is missing.
 
 ## State
 
@@ -36,5 +41,5 @@ parent-directory `.remote-state.json` is migrated into the global state file.
 - Each request or response is limited to 64 MiB.
 - Output is returned when a command completes; live streaming is not yet part
   of the named-pipe protocol.
-- Native OpenSSH connection reuse depends on the installed Windows client and
-  the user's SSH configuration.
+- Native OpenSSH connection reuse depends on the installed client and the
+  user's SSH configuration.

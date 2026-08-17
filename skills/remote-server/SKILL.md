@@ -1,6 +1,6 @@
 ---
 name: remote-server
-description: "Execute commands and file operations on remote Linux servers from Codex on Windows over SSH. Use when the user asks to connect to an SSH host, switch local or remote mode, inspect or edit remote files, run remote commands, diagnose SSH connectivity, or manage the persistent SSH connection pool."
+description: "Execute commands and file operations on remote Linux servers from Claude Code over SSH. Use when the user asks to connect to an SSH host, switch local or remote mode, inspect or edit remote files, run remote commands, diagnose SSH connectivity, or manage the persistent SSH connection pool."
 ---
 
 # Remote Server
@@ -11,8 +11,8 @@ Use the runtime at `{{INSTALL_DIR}}`.
 
 Read state first:
 
-```powershell
-node "{{INSTALL_DIR}}\remote.mjs" state
+```bash
+node "{{INSTALL_DIR}}/remote.mjs" state
 ```
 
 If the host is `local`, use local tools unless the user asks to connect. If a
@@ -21,20 +21,20 @@ Never expose passwords from `passwords.local.json`.
 
 ## Commands
 
-```powershell
-node "{{INSTALL_DIR}}\remote.mjs" list
-node "{{INSTALL_DIR}}\remote.mjs" state [<host>|local]
-node "{{INSTALL_DIR}}\remote.mjs" status
-node "{{INSTALL_DIR}}\remote.mjs" test <host>
-node "{{INSTALL_DIR}}\remote.mjs" exec <host> "<command>"
-node "{{INSTALL_DIR}}\remote.mjs" pipe <host> "<command>"
-node "{{INSTALL_DIR}}\remote.mjs" stop
+```bash
+node "{{INSTALL_DIR}}/remote.mjs" list
+node "{{INSTALL_DIR}}/remote.mjs" state [<host>|local]
+node "{{INSTALL_DIR}}/remote.mjs" status
+node "{{INSTALL_DIR}}/remote.mjs" test <host>
+node "{{INSTALL_DIR}}/remote.mjs" exec <host> "<command>"
+node "{{INSTALL_DIR}}/remote.mjs" pipe <host> "<command>"
+node "{{INSTALL_DIR}}/remote.mjs" stop
 ```
 
-Password-backed hosts use a persistent `ssh2` pool with keepalives, concurrent
-channels, reconnection on the next request, and idle cleanup. Other hosts use
-native OpenSSH to preserve ProxyJump, ProxyCommand, SSH Agent, certificates,
-and user SSH configuration.
+On Linux, key-based hosts use native OpenSSH to preserve ProxyJump,
+ProxyCommand, SSH Agent, certificates, and user SSH configuration. The
+persistent `ssh2` password pool uses a Windows Named Pipe and is not available
+on Linux.
 
 ## Workflow
 
@@ -51,8 +51,7 @@ and user SSH configuration.
 
 ## Safety
 
-- Password hosts require a matching plain entry in
-  `%USERPROFILE%\.ssh\known_hosts`.
+- Password hosts require a matching plain entry in `~/.ssh/known_hosts`.
 - Never print passwords, private keys, credential files, or credential-bearing
   command lines.
 - Avoid interactive commands and password-prompting `sudo`.

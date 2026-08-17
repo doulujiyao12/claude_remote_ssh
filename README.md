@@ -1,9 +1,30 @@
-# Remote SSH Skill v3 for Codex on Windows
+# Remote SSH Skill v3 — Linux / Ubuntu (Claude Code)
 
-Route Codex command and file operations to remote Linux hosts over SSH. Version
-3 keeps password-authenticated SSH connections alive in a local connection
-pool, while preserving native OpenSSH for key, agent, certificate, ProxyJump,
-and ProxyCommand configurations.
+Route Claude Code command and file operations to remote Linux hosts over SSH.
+Version 3 keeps password-authenticated SSH connections alive in a local
+connection pool, while preserving native OpenSSH for key, agent, certificate,
+ProxyJump, and ProxyCommand configurations.
+
+> **This branch (`claude_ubuntu_v3`)** is the Linux / Ubuntu adaptation for
+> vanilla Claude Code. Key-based hosts route through native OpenSSH and work
+> unchanged. The persistent `ssh2` password pool uses a Windows Named Pipe and
+> is therefore Windows-only. See the `codex_remotessh_v3` branch for the
+> Windows / Codex version.
+
+## Install (Linux / Ubuntu)
+
+```bash
+git clone --branch claude_ubuntu_v3 \
+  https://github.com/doulujiyao12/claude_remote_ssh.git
+cd claude_remote_ssh
+npm install
+bash install.sh --claude   # installs to ~/.claude (vanilla Claude Code)
+```
+
+Configure `~/.ssh/config` (see below), restart Claude Code, and use
+`/ssh <alias>` or the `remote-server` skill.
+
+---
 
 ## Highlights
 
@@ -45,7 +66,7 @@ An alias is considered password-backed only when it has a matching entry in
 - A valid `%USERPROFILE%\.ssh\config`
 - npm
 
-## Install
+## Install (Windows / Codex)
 
 Clone this branch and install dependencies:
 
